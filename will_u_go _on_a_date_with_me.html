@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+    <head> 
+        <title>Date? Pls!</title>
+        <style>
+            body {
+                margin: 0;
+                min-height: 100vh;
+
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+            .main {
+                max-width: 500px;
+                width: 100%;
+                padding: 30px;
+
+                border: 1px, solid, black;
+
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 20px;
+                text-align: center;
+            }
+            hr {
+                border: solid 1px;
+                width: 500px;
+            }
+            #pepeGif {
+                width: 167px;
+                height: 167px;
+            }
+            button {
+                background-color: rgb(67, 0, 98);
+                color: white;
+                border-radius: 10px;
+                min-height: 50px;
+                min-width: 100px;
+
+                transition: 0.3s ease;
+                cursor: pointer;
+            }
+            button:hover {
+                background-color: rgb(189, 55, 151);
+            }
+            .hidden {
+                display: none;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="main">
+            <!--Main message separated from display, schould refer the state-->
+            <p id="message">Hey! It's Sviat! Can I ask you for a date?</p>
+
+            <!--Changing display-->
+            <div id="userDisplay">
+                <img id="pepeGif" src="https://media.tenor.com/cBrfvzcLrTEAAAAi/pepe-the-frog-emote.gif" alt="pepe gif">
+                <hr id="hr">
+                <div id="actionMenu">
+                    <button id="btnYes" data-action="yes">Yes!</button>
+                    <button id="btnNo" data-action="no">I'm not sure...</button>
+                </div>
+            </div>
+            
+        </div>
+        <script>
+            console.log("Made for Lisa from Sviat.");
+            // elements variables
+            let message = document.getElementById("message");
+            let pepeGif = document.getElementById("pepeGif");
+            let actionMenu = document.getElementById("actionMenu");
+            let userDisplay = document.getElementById("userDisplay");
+            let btnYes = document.getElementById("btnYes");
+            let btnNo = document.getElementById("btnNo");
+            let runToggler = false;
+
+            // buttons delegation
+            let actionList = {
+                yes: agree,
+                yes1: agree1,
+                no: reject,
+                no1: reject1,
+                no2: reject2,
+                no3: reject3,
+                no4: reject4,
+                no5: reject5,
+                re: reloading,
+                nope: totalRefuse
+            };
+            actionMenu.addEventListener("click", function(event) {
+                if (event.target.tagName !== "BUTTON") {return};
+                let action = event.target.getAttribute("data-action");
+                if (actionList[action]) {actionList[action]()};
+            });
+
+            // functions
+            btnNo.addEventListener("mouseenter", () => {
+                if (runToggler == true) {
+                btnNo.style.position = "fixed";
+                const maxX = window.innerWidth - btnNo.offsetWidth;
+                const maxY = window.innerHeight - btnNo.offsetHeight;
+                const randomX = Math.floor(Math.random() * maxX);
+                const randomY = Math.floor(Math.random() * maxY);
+                btnNo.style.left = `${randomX}px`;
+                btnNo.style.top = `${randomY}px`;
+                }
+            });
+
+            function agree() {
+                message.innerText = "YEPPIEEEE!!!";
+                pepeGif.src = "https://media1.tenor.com/m/y0zptlFKiYIAAAAC/yay-kitty.gif";
+                btnNo.classList.add("hidden");
+                btnYes.innerText = "Reload";
+                btnYes.setAttribute("data-action", "re");
+                document.getElementById("hr").classList.add("hidden");
+            }
+            function reloading() {
+                window.location.reload();
+            }
+            function reject() {
+                message.innerText = "Oh... are you NOT sure to go or you NOT sure to NOT go?";
+                pepeGif.src = "https://media1.tenor.com/m/VDlU7H_E5toAAAAC/meme-pepe.gif";
+                console.log("reject0");
+                btnYes.innerText = "Sure I go!";
+                btnNo.innerText = "Maybe...";
+                btnNo.setAttribute("data-action", "no1");
+                console.log(btnNo.getAttribute("data-action"));
+            }
+            function reject1() {
+                message.innerText = "Maybe what?";
+                pepeGif.src = "https://media.tenor.com/6QdNbwX4GUUAAAAi/pepe-emote.gif";
+                console.log("reject1");
+                btnYes.innerText = "I'll go!";
+                btnNo.innerText = "I'll pass...";
+                btnNo.setAttribute("data-action", "no2");
+                console.log(btnNo.getAttribute("data-action"));  
+            }
+            function reject2() {
+                message.innerText = "Is this your final answer?";
+                pepeGif.src = "https://media.tenor.com/ZwxDM417TKEAAAAi/28654-bigeyes.gif";
+                console.log("reject2");
+                btnYes.innerText = "Yes.";
+                btnYes.setAttribute("data-action", "no3");
+                btnNo.innerText = "No... wait!";
+                btnNo.setAttribute("data-action", "yes1");
+                console.log(btnNo.getAttribute("data-action"));  
+            }
+            function agree1() {
+                message.innerText = "Sooooooo... will you go on date with me? :3";
+                pepeGif.src = "https://media.tenor.com/WdQclWElveUAAAAi/peeposhake.gif";
+                btnYes.innerText = "Yes";
+                btnYes.setAttribute("data-action", "yes");
+                btnNo.innerText = "Can I say 'No'?";
+                btnNo.setAttribute("data-action", "no5");
+            }
+            function reject3() {
+                message.innerText = "Incorrect! Please try again...";
+                pepeGif.src = "https://media.tenor.com/GeKfE4wmsI0AAAAi/mad-pepe.gif";
+                console.log("reject3");
+                btnYes.innerText = "Try again";
+                btnYes.setAttribute("data-action", "yes1");
+                btnNo.innerText = "What?";
+                btnNo.setAttribute("data-action", "no4");
+                console.log(btnNo.getAttribute("data-action"));  
+            }
+            function reject4() {
+                message.innerText = "What?";
+                pepeGif.src = "https://media1.tenor.com/m/vFjdKcJ69FYAAAAd/thinking-pepe.gif";
+                console.log("reject4");
+                btnYes.innerText = "I'll go!";
+                btnYes.setAttribute("data-action", "yes")
+                btnNo.innerText = "Can I say 'No'?";
+                btnNo.setAttribute("data-action", "no5");
+                console.log(btnNo.getAttribute("data-action"));  
+            }
+            function reject5() {
+                message.innerText = "No.";
+                pepeGif.src = "https://media.tenor.com/EIXd2UR3SPAAAAAi/notokayge-not-okayge.gif";
+                console.log("reject5");
+                btnYes.innerText = "I'll go!";
+                btnYes.setAttribute("data-action", "yes");
+                btnNo.innerText = "Yes I can!";
+                btnNo.setAttribute("data-action", "nope");
+                console.log(btnNo.getAttribute("data-action"));
+                runToggler = true;
+                btnNo.style.position = "fixed";
+                const maxX = window.innerWidth - btnNo.offsetWidth;
+                const maxY = window.innerHeight - btnNo.offsetHeight;
+                const randomX = Math.floor(Math.random() * maxX);
+                const randomY = Math.floor(Math.random() * maxY);
+                btnNo.style.left = `${randomX}px`;
+                btnNo.style.top = `${randomY}px`;
+            }
+            function totalRefuse() {
+                message.innerText = "you did it... you refused a date... congrats";
+                pepeGif.src = "https://media.tenor.com/tntDWthi6W4AAAAi/peepocry.gif";
+                btnNo.classList.add("hidden");
+                btnYes.innerText = "Reload";
+                btnYes.setAttribute("data-action", "re");
+                document.getElementById("hr").classList.add("hidden");
+            }
+        </script>
+    </body>
+</html>
